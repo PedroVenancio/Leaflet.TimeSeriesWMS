@@ -1,11 +1,14 @@
 .leaflet-control-timeserieswms {
+    --timeserieswms-track: #f1f0ee;
+    --timeserieswms-slider-width: 120px;
+    --timeserieswms-gap: 6px;
 }
 
 .leaflet-control-timeserieswms-active {
     width: auto;
     height: auto;
     background-color: #fff;
-    padding: 10px 19px 4px 7px;
+    padding: 10px 22px 4px 7px;
 }
 
 .leaflet-control-timeserieswms-active a.leaflet-control-timeserieswms-button {
@@ -18,17 +21,24 @@
     position: relative;
 }
 
-/* Sliders and labels - all block level */
+/* Sliders, campo limit e labels - todos em bloco */
 .leaflet-control-timeserieswms-opacityslider,
 .leaflet-control-timeserieswms-positionslider,
 .leaflet-control-timeserieswms-limit,
-.leaflet-control-timeserieswms-label {
+.leaflet-control-timeserieswms-label,
+.leaflet-control-timeserieswms-timestamp {
     display: block;
     clear: both;
-    margin-top: 15px;
+    margin-top: var(--timeserieswms-gap);
 }
 
-/* Make the limit input field match the slider width and style */
+.leaflet-control-timeserieswms-timestamp {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Campo "limit" com a largura aproximada dos sliders */
 .leaflet-control-timeserieswms-limit {
     width: 100%;
     max-width: 111px;
@@ -42,15 +52,44 @@
     text-align: center;
 }
 
-/* Timestamp display */
-.leaflet-control-timeserieswms-timestamp {
-    text-align: center;
-    margin: auto;
-    clear: both;
-    margin-top: 15px;
+/* ---------- Sliders ---------- */
+.leaflet-control-timeserieswms-active input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    width: var(--timeserieswms-slider-width);
+    height: 10px;
+    margin: var(--timeserieswms-gap) 0 0;
+    padding: 1px 2px;
+    border: none;
+    border-radius: 30px;
+    background: var(--timeserieswms-track);
+    outline: none;
 }
 
-/* Close button */
+.leaflet-control-timeserieswms-active input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #999;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+}
+
+.leaflet-control-timeserieswms-active input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #999;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+}
+
+/* ---------- Botão de fechar ---------- */
 .leaflet-control-timeserieswms-close {
     position: absolute;
     right: 3px;
@@ -75,15 +114,10 @@
     background-color: #333;
 }
 
-.leaflet-control-timeserieswms-close:before {
-    transform: rotate(45deg);
-}
+.leaflet-control-timeserieswms-close:before { transform: rotate(45deg); }
+.leaflet-control-timeserieswms-close:after  { transform: rotate(-45deg); }
 
-.leaflet-control-timeserieswms-close:after {
-    transform: rotate(-45deg);
-}
-
-/* Button icon */
+/* ---------- Botão do controlo ---------- */
 .leaflet-control-timeserieswms a.leaflet-control-timeserieswms-button {
     background: #fff url(images/timeserieswms.png) no-repeat 0 0;
     background-size: 26px 26px;
@@ -93,8 +127,7 @@
     background-position: 2px 2px;
 }
 
-@media (-webkit-min-device-pixel-ratio:2),
-(min-resolution:192dpi) {
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
     .leaflet-control-timeserieswms a {
         background-image: url(images/timeserieswms@2x.png);
     }
